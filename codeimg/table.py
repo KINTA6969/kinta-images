@@ -7,6 +7,7 @@ HEAD=[(253,63,34,255),(107,107,107,255),(0,146,248,255),(207,44,44,255)]
 LINE=(190,190,192,255); BROWN=(122,40,10,255)
 X=[48,333,537,835,1033]
 def lines_block(im,text,box,size,col,bold=True,gap=6):
+    if col==RED_T: gap=2
     ls=text.split('\n'); x0,y0,x1,y1=box
     imgs=[render(l,size,col,bold=bold,track=-0.03) for l in ls]
     bw=x1-x0-26
@@ -46,6 +47,8 @@ def make(base,spec,out):
             if i==3:
                 if r[3] in ('ー','-','―'):
                     cy=(y+y2)//2; d.rectangle([X[3]+78,cy-5,X[4]-78,cy+5],fill=RED_T)
+                elif '\n' in r[3]:
+                    lines_block(im,r[3],box,34,RED_T)
                 else:
                     paste_fit(im,r[3],RED_T,(X[3]+10,y+8,X[4]-10,y2-8),44,track=-0.02)
             else:
